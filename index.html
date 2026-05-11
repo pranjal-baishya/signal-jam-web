@@ -18,21 +18,95 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+
+  <meta name="description" content="Signal Jam — a neon-cyberpunk grid puzzle. Rotate tiles, connect signals, restore the network across 400 missions and 13 sectors.">
+  <meta name="theme-color" content="#111A28">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="single_jam">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Signal Jam">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>single_jam</title>
+  <!-- Open Graph for social sharing (WhatsApp, Twitter, FB, etc.) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Signal Jam — Neon Puzzle Game">
+  <meta property="og:description" content="Rotate tiles. Connect signals. Restore the network. 400 missions across 13 sectors.">
+  <meta property="og:image" content="icons/Icon-512.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Signal Jam — Neon Puzzle Game">
+  <meta name="twitter:description" content="Rotate tiles. Connect signals. Restore the network.">
+  <meta name="twitter:image" content="icons/Icon-512.png">
+
+  <title>Signal Jam — Neon Puzzle Game</title>
   <link rel="manifest" href="manifest.json">
+
+  <style>
+    /* Loading splash so users see a branded background instead of a flash of
+       white before Flutter takes over. Background matches AppColors.bg
+       (Midnight scheme) so the transition into the app feels seamless. */
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #111A28;
+      color: #E2E8F0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      overscroll-behavior: none;
+    }
+    #splash {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      background-color: #111A28;
+      z-index: 0;
+    }
+    #splash .title {
+      font-size: 14px;
+      letter-spacing: 6px;
+      font-weight: 800;
+      color: #00E5FF;
+      text-transform: uppercase;
+    }
+    #splash .subtitle {
+      margin-top: 10px;
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: #94A3B8;
+    }
+    #splash .ring {
+      width: 36px;
+      height: 36px;
+      border: 2px solid rgba(0, 229, 255, 0.25);
+      border-top-color: #00E5FF;
+      border-radius: 50%;
+      margin-bottom: 18px;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
 </head>
 <body>
+  <div id="splash">
+    <div class="ring"></div>
+    <div class="title">Signal Jam</div>
+    <div class="subtitle">Initializing operations…</div>
+  </div>
+  <script>
+    // Hide the splash once Flutter has painted its first frame.
+    window.addEventListener('flutter-first-frame', function () {
+      var s = document.getElementById('splash');
+      if (s) s.remove();
+    });
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
